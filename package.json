@@ -1,0 +1,20 @@
+{
+  "name": "bouquet-for-aagi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A 3D bouquet for Aagi woven from \"I love you Aagi\" phrases in 117 languages, with a bouquet-matched wax-heart envelope intro.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
