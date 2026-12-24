@@ -11,9 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Armenian:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;600&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Hebrew:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+Lao:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <audio id="bgm" src="./sun-mere-humsafar.mp3" loop preload="auto" playsinline></audio>
+
   <!-- Bouquet-Matched Wax-Heart Envelope Opening & Runaway Prompt -->
   <div class="env-overlay" id="envOverlay" role="dialog" aria-modal="true" aria-label="A bouquet for Aagi">
     <canvas id="envFx"></canvas>
+    <button type="button" class="env-music-btn music-btn" id="envMusicBtn" aria-pressed="false" title="Play Sun Mere Humsafar (M)">
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span class="music-label">music</span>
+    </button>
     <div class="env-hint-top">✦ tap the heart seal to open ✦</div>
 
     <div class="env-scene">
@@ -74,6 +80,7 @@
         <button id="overview">overview</button>
         <button id="replay">↺ replay</button>
         <button id="openEnv" title="open envelope intro">✉ envelope</button>
+        <button id="musicBtn" class="music-btn" aria-pressed="false" title="Play Sun Mere Humsafar (M)"><span class="music-icon" aria-hidden="true">♪</span> <span class="music-label">music off</span></button>
         <button id="fs" title="fullscreen (F)">⤢ fullscreen</button>
       </div>
 
@@ -83,7 +90,7 @@
           <input id="q" placeholder="search a language… tamil, hindi, french, 사랑해" autocomplete="off" spellcheck="false" />
           <div class="results" id="results"></div>
         </div>
-        <div class="hint">drag to tilt · scroll to zoom · esc = overview · space = replay</div>
+        <div class="hint">drag to tilt · scroll to zoom · m = music · esc = overview · space = replay</div>
       </div>
 
       <div class="stats">

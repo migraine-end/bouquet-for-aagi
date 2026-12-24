@@ -53,6 +53,44 @@
   z-index: 1;
 }
 
+.env-music-btn {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: rgba(248, 232, 240, 0.88);
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 162, 181, 0.34);
+  background: rgba(26, 12, 23, 0.62);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease, transform 0.16s ease;
+}
+
+.env-music-btn:hover {
+  background: rgba(196, 87, 130, 0.26);
+  border-color: rgba(245, 216, 227, 0.68);
+  transform: translateY(-1px);
+}
+
+.env-music-btn.is-playing {
+  border-color: rgba(245, 216, 227, 0.62);
+  box-shadow: 0 0 18px rgba(215, 162, 181, 0.36);
+}
+
+.env-music-btn.is-playing .music-icon {
+  display: inline-block;
+  color: #f5d8e3;
+  animation: noteFloat 1.8s ease-in-out infinite;
+}
+
 .env-hint-top {
   position: relative;
   z-index: 4;

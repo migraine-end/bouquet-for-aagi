@@ -17,6 +17,7 @@ import { buildBouquetGeometryBuffers, PART_BOUQUET } from "./bouquet/graphics/bo
 import { createBouquetMaterial } from "./bouquet/graphics/bouquetShaders";
 import { evaluateTimeline, sampleCameraCurve } from "./bouquet/graphics/timeline";
 import { initEnvelope } from "./envelope.js";
+import { initAudio } from "./audio.js";
 import { updateUI, buildLog } from "./ui.js";
 
 // ---------------------------------------------------------------- timeline
@@ -125,9 +126,15 @@ async function init() {
   let startClock = () => {};
   let pauseClock = () => {};
 
+  const audio = initAudio();
+
   const env = initEnvelope({
     startHidden: SKIP_ENV,
+    onOpen: () => {
+      audio.start();
+    },
     onAccept: () => {
+      audio.start();
       started = true;
       startClock();
     },
@@ -465,7 +472,9 @@ async function init() {
   );
 
   window.addEventListener("keydown", (e) => {
-    if (env.isActive() || e.target === ui.q) return;
+    if (e.target === ui.q) return;
+    if (e.key === "m" || e.key === "M") { audio.toggle(); return; }
+    if (env.isActive()) return;
     if (e.code === "Space") { e.preventDefault(); replay(); }
     else if (e.key === "f" || e.key === "F") ui.fs.click();
     else if (e.key === "Escape") overview();

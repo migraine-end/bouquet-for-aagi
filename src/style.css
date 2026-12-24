@@ -144,6 +144,20 @@ body:not(.full) .explore { top: 66px; }
 body.full .chips { left: 26px; right: auto; top: 26px; }
 body.exploring .chips { display: none; }
 
+.music-btn.is-playing {
+  border-color: rgba(245, 216, 227, 0.62);
+  box-shadow: 0 0 16px rgba(215, 162, 181, 0.34);
+}
+.music-btn.is-playing .music-icon {
+  display: inline-block;
+  color: var(--rose-soft);
+  animation: noteFloat 1.8s ease-in-out infinite;
+}
+@keyframes noteFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-8deg); }
+}
+
 @media (max-width: 760px) {
   body.full .controls { top: 14px; right: 14px; max-width: 92%; gap: 6px; }
   body.full .controls button { padding: 6px 10px; font-size: 10.2px; }

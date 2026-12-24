@@ -164,7 +164,7 @@ const TEASES = [
   "pretty please, Aagi? 🌷",
 ];
 
-export function initEnvelope({ startHidden = false, onAccept }) {
+export function initEnvelope({ startHidden = false, onOpen, onAccept }) {
   const overlay = document.getElementById("envOverlay");
   const envelope = document.getElementById("envelope");
   const seal = document.getElementById("waxSeal");
@@ -189,6 +189,7 @@ export function initEnvelope({ startHidden = false, onAccept }) {
   function openEnvelope() {
     if (state !== "sealed") return;
     state = "opening";
+    onOpen?.();
     overlay.classList.add("is-opening");
     setTimeout(() => {
       if (state !== "opening") return;
